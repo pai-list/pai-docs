@@ -30,21 +30,21 @@ A Passport is a verifiable credential containing user identity claims, backed by
 ## Verification
 
 ```typescript
-const oid = new OpenIdentity()
+const oid = new OpenIdentity();
 
 // Verify a passport
 const result = await oid.passport.verify({
   passportId: 'passport_01h...',
-  holder: 'did:pi:user123'
-})
+  holder: 'did:pi:user123',
+});
 
 if (result.valid) {
-  console.log('Claims:', result.claims)
+  console.log('Claims:', result.claims);
 }
 ```
 
 ## Refresh Passport
 
 ```typescript
-const newPassport = await oid.passport.refresh('passport_01h...')
+const newPassport = await oid.passport.refresh('passport_01h...');
 ```

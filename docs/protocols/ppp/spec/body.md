@@ -13,25 +13,25 @@ The PPP Body carries the application payload — arbitrary JSON with a required 
 
 ## Requirements
 
-| Requirement | Description |
-|-------------|-------------|
-| **Valid JSON** | UTF-8 encoded, parsed as JSON |
-| **Required `type`** | String, namespaced (e.g., `verify.kyc`, `pay.request`) |
-| **Schema validation** | Validated against endpoint's JSON Schema |
-| **Max size** | 1 MB (configurable per endpoint) |
+| Requirement           | Description                                            |
+| --------------------- | ------------------------------------------------------ |
+| **Valid JSON**        | UTF-8 encoded, parsed as JSON                          |
+| **Required `type`**   | String, namespaced (e.g., `verify.kyc`, `pay.request`) |
+| **Schema validation** | Validated against endpoint's JSON Schema               |
+| **Max size**          | 1 MB (configurable per endpoint)                       |
 
 ## Type Namespacing
 
 Types follow the pattern: `<domain>.<action>`
 
-| Domain | Actions |
-|--------|---------|
-| `verify` | `kyc`, `identity`, `proof` |
-| `pay` | `request`, `send`, `settle` |
-| `skill` | `install`, `update`, `remove` |
-| `agent` | `discover`, `register`, `heartbeat` |
-| `memory` | `store`, `recall`, `search` |
-| `mcp` | `call`, `stream`, `batch` |
+| Domain   | Actions                             |
+| -------- | ----------------------------------- |
+| `verify` | `kyc`, `identity`, `proof`          |
+| `pay`    | `request`, `send`, `settle`         |
+| `skill`  | `install`, `update`, `remove`       |
+| `agent`  | `discover`, `register`, `heartbeat` |
+| `memory` | `store`, `recall`, `search`         |
+| `mcp`    | `call`, `stream`, `batch`           |
 
 ## Schema Registration
 
@@ -54,6 +54,7 @@ Endpoints register JSON schemas via the PPP Registry:
 ## Example Body Types
 
 ### KYC Verification
+
 ```json
 {
   "type": "verify.kyc",
@@ -63,6 +64,7 @@ Endpoints register JSON schemas via the PPP Registry:
 ```
 
 ### Payment Request (ACP)
+
 ```json
 {
   "type": "pay.request",
@@ -73,6 +75,7 @@ Endpoints register JSON schemas via the PPP Registry:
 ```
 
 ### Skill Install
+
 ```json
 {
   "type": "skill.install",
@@ -83,6 +86,7 @@ Endpoints register JSON schemas via the PPP Registry:
 ```
 
 ### Agent Discovery (ADP)
+
 ```json
 {
   "type": "agent.discover",

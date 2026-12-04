@@ -17,16 +17,16 @@ Pi Network provides KYC verification for users. OpenIdentity integrates with Pi 
 ## Implementation
 
 ```typescript
-const oid = new OpenIdentity()
+const oid = new OpenIdentity();
 
 // Start KYC flow
 const kycUrl = await oid.verify.startKYC({
   redirectUrl: 'https://yourapp.com/callback',
-  level: 'l1' // or 'l2'
-})
+  level: 'l1', // or 'l2'
+});
 
 // Redirect user
-window.location.href = kycUrl
+window.location.href = kycUrl;
 ```
 
 ## Callback Handling
@@ -35,20 +35,20 @@ window.location.href = kycUrl
 // On callback page
 const result = await oid.verify.handleKYCCallback({
   code: new URLSearchParams(window.location.search).get('code'),
-  state: new URLSearchParams(window.location.search).get('state')
-})
+  state: new URLSearchParams(window.location.search).get('state'),
+});
 
 if (result.verified) {
   // User is verified
-  console.log('DID:', result.did)
-  console.log('Passport:', result.passport)
+  console.log('DID:', result.did);
+  console.log('Passport:', result.passport);
 }
 ```
 
 ## KYC Levels
 
-| Level | Requirements | Trust Score |
-|-------|--------------|-------------|
-| L1 | Phone + Email | 50 |
-| L2 | Government ID | 80 |
-| L3 | Biometric + Liveness | 95 |
+| Level | Requirements         | Trust Score |
+| ----- | -------------------- | ----------- |
+| L1    | Phone + Email        | 50          |
+| L2    | Government ID        | 80          |
+| L3    | Biometric + Liveness | 95          |

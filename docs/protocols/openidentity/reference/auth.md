@@ -7,6 +7,7 @@ Authentication endpoints for OpenIdentity.
 Initiate login flow.
 
 ### Request
+
 ```json
 {
   "did": "did:pi:user123",
@@ -15,6 +16,7 @@ Initiate login flow.
 ```
 
 ### Response
+
 ```json
 {
   "authUrl": "https://auth.axiomid.app/...",
@@ -28,6 +30,7 @@ Initiate login flow.
 Verify authentication.
 
 ### Request
+
 ```json
 {
   "sessionId": "sess_01h...",
@@ -37,6 +40,7 @@ Verify authentication.
 ```
 
 ### Response
+
 ```json
 {
   "accessToken": "eyJhbGciOiJFZERTQS...",
@@ -55,6 +59,7 @@ Verify authentication.
 Refresh access token.
 
 ### Request
+
 ```json
 {
   "refreshToken": "rt_01h..."

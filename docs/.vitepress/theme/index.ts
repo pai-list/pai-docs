@@ -1,3 +1,4 @@
+import type { Theme } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
 import './style.css';
 import HomeHero from './HomeHero.vue';
@@ -7,4 +8,4 @@ export default {
   enhanceApp({ app }) {
     app.component('HomeHero', HomeHero);
   },
-};
+} satisfies Theme;

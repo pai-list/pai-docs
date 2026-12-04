@@ -6,33 +6,33 @@ Signed: did:axiom:issuer (see `/api/did-document`)
 
 ## Deployment model per protocol
 
-| Kind | Platform | Example |
-|---|---|---|
-| UI (SPA / doc pages) | Cloudflare Pages or Vercel (static subdomain) | `https://gspace.axiomid.app` (PAI-Gspace UI), `https://pai-website.axiomid.app` (marketing) |
-| API / Edge endpoints | Cloudflare Workers / Routes | `https://mcp.axiomid.app` → Worker (`pai-mcp`), `https://aip.axiomid.app` → Worker (AIP token introspection + VC issuance) |
-| Blobs | R2 | PPP bundles, signed memory packs |
-| Tiny stateful coordination | Durable Objects | per-connection MCP sessions, presence |
-| Config | Workers KV | router weights, subdomain table, feature flags |
+| Kind                       | Platform                                      | Example                                                                                                                    |
+| -------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| UI (SPA / doc pages)       | Cloudflare Pages or Vercel (static subdomain) | `https://gspace.axiomid.app` (PAI-Gspace UI), `https://pai-website.axiomid.app` (marketing)                                |
+| API / Edge endpoints       | Cloudflare Workers / Routes                   | `https://mcp.axiomid.app` → Worker (`pai-mcp`), `https://aip.axiomid.app` → Worker (AIP token introspection + VC issuance) |
+| Blobs                      | R2                                            | PPP bundles, signed memory packs                                                                                           |
+| Tiny stateful coordination | Durable Objects                               | per-connection MCP sessions, presence                                                                                      |
+| Config                     | Workers KV                                    | router weights, subdomain table, feature flags                                                                             |
 
 DNS: apex `axiomid.app` on Cloudflare; each service subdomain → A/CNAME to its Pages/Worker host.
 
 ## Subdomain registry (canonical)
 
-| Subdomain | Service | Target |
-|---|---|---|
-| `aip.axiomid.app` | AIP protocol endpoints (token introspection, VC issuance) | Worker |
-| `auth.axiomid.app` | Auth UI / flows / consent | Pages/UI |
-| `earn.axiomid.app` | Agentic labor marketplace (earn) | Pages/UI |
-| `jobs.axiomid.app` | Jobs listing / agent tasks | Pages/UI |
-| `ppp.axiomid.app` | PPP endpoints / PPP URIs (portable profile packs) | Worker |
-| `mcp.axiomid.app` | MCP gateway (A2A) | Worker — `pai-mcp` (stub live) |
-| `gspace.axiomid.app` | G-space Universe UI | Pages/UI |
-| `openid.axiomid.app` | DID / OIDC-like metadata — LIVE, keep | Pages |
-| `mail.axiomid.app` / `email.axiomid.app` | Inbound email webhook endpoints | Worker (email routing) |
-| `memory.axiomid.app`, `skills.axiomid.app`, `agdp.axiomid.app` | WS2 capability one-pagers | Pages/UI |
-| `rewards.axiomid.app` | Loop feedback: reputation, XP, rewards (TrustChain-derived, never inherited) | Pages/UI |
-| `ads.axiomid.app` | Agentic attention economy funding the labor loop | Pages/UI |
-| `learn.axiomid.app` | Discovery & portability: agents/humans find each other; PPP packs as plug-ins | Pages/UI |
+| Subdomain                                                      | Service                                                                       | Target                         |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------ |
+| `aip.axiomid.app`                                              | AIP protocol endpoints (token introspection, VC issuance)                     | Worker                         |
+| `auth.axiomid.app`                                             | Auth UI / flows / consent                                                     | Pages/UI                       |
+| `earn.axiomid.app`                                             | Agentic labor marketplace (earn)                                              | Pages/UI                       |
+| `jobs.axiomid.app`                                             | Jobs listing / agent tasks                                                    | Pages/UI                       |
+| `ppp.axiomid.app`                                              | PPP endpoints / PPP URIs (portable profile packs)                             | Worker                         |
+| `mcp.axiomid.app`                                              | MCP gateway (A2A)                                                             | Worker — `pai-mcp` (stub live) |
+| `gspace.axiomid.app`                                           | G-space Universe UI                                                           | Pages/UI                       |
+| `openid.axiomid.app`                                           | DID / OIDC-like metadata — LIVE, keep                                         | Pages                          |
+| `mail.axiomid.app` / `email.axiomid.app`                       | Inbound email webhook endpoints                                               | Worker (email routing)         |
+| `memory.axiomid.app`, `skills.axiomid.app`, `agdp.axiomid.app` | WS2 capability one-pagers                                                     | Pages/UI                       |
+| `rewards.axiomid.app`                                          | Loop feedback: reputation, XP, rewards (TrustChain-derived, never inherited)  | Pages/UI                       |
+| `ads.axiomid.app`                                              | Agentic attention economy funding the labor loop                              | Pages/UI                       |
+| `learn.axiomid.app`                                            | Discovery & portability: agents/humans find each other; PPP packs as plug-ins | Pages/UI                       |
 
 Notes: `api.axiomid.app` → 404 (unpublished — reserved for AxiomID API). Wildcard `*.axiomid.app` handled by `pai-api-gateway/workers/subdomain-redirect`.
 

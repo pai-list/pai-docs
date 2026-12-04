@@ -10,5 +10,6 @@
     "forceConsistentCasingInFileNames": true,
     "noEmit": true
   },
-  "include": ["docs/**/*.ts", "docs/**/*.vue"]
+  "include": ["docs/.vitepress/**/*.ts", "docs/**/*.ts"],
+  "exclude": ["docs/.vitepress/cache", "docs/.vitepress/dist"]
 }

@@ -7,6 +7,7 @@ TrustChain API and verification.
 Get current chain head.
 
 ### Response
+
 ```json
 {
   "head": "sha256:abc123...",
@@ -22,6 +23,7 @@ Get current chain head.
 Verify a receipt against chain.
 
 ### Request
+
 ```json
 {
   "receipt": { ... },
@@ -30,6 +32,7 @@ Verify a receipt against chain.
 ```
 
 ### Response
+
 ```json
 {
   "valid": true,
@@ -43,6 +46,7 @@ Verify a receipt against chain.
 Get chain history.
 
 ### Query
+
 ```
 ?from=12000&to=12345&limit=100
 ```

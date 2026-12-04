@@ -18,15 +18,15 @@ The PPP Receipt provides cryptographic proof of message integrity and creates an
 
 ## Fields
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `hash` | sha256 | Hash of Header + Body (canonical JSON) |
-| `signature` | base64 | Ed25519 signature over `hash` |
-| `signer` | did:agent | Signer's DID |
-| `chain_hash` | sha256 | Current TrustChain head hash |
-| `sequence` | int | Monotonic sequence number |
-| `anchored` | boolean | Whether anchored to Pi Network |
-| `anchor_tx` | hex | Pi Network transaction hash (if anchored) |
+| Field        | Type      | Description                               |
+| ------------ | --------- | ----------------------------------------- |
+| `hash`       | sha256    | Hash of Header + Body (canonical JSON)    |
+| `signature`  | base64    | Ed25519 signature over `hash`             |
+| `signer`     | did:agent | Signer's DID                              |
+| `chain_hash` | sha256    | Current TrustChain head hash              |
+| `sequence`   | int       | Monotonic sequence number                 |
+| `anchored`   | boolean   | Whether anchored to Pi Network            |
+| `anchor_tx`  | hex       | Pi Network transaction hash (if anchored) |
 
 ## TrustChain
 
@@ -53,11 +53,11 @@ Previous (seq: 12344)
 ## Verification
 
 ```typescript
-import { verifyReceipt, TrustChain } from '@pai/ppp'
+import { verifyReceipt, TrustChain } from '@pai/ppp';
 
-const isValid = verifyReceipt(receipt, chainHead)
-const chain = await TrustChain.fetch('did:agent:pi:agent1')
-const verified = chain.verify(receipt)
+const isValid = verifyReceipt(receipt, chainHead);
+const chain = await TrustChain.fetch('did:agent:pi:agent1');
+const verified = chain.verify(receipt);
 ```
 
 ## Sigstore Anchoring

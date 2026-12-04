@@ -46,16 +46,16 @@ AOR is the answer. **Every Agent, every Repo, every Runtime generates an AOR** �
 
 Every PAI repo ships at the root:
 
-| File | Role in AOR |
-|------|-------------|
-| `agentic.txt` | discovery — readable by other agents |
-| `AGENTS.md` | human/agent instructions |
-| `CONSTITUTION.md` | constitution (SOUL + governance) |
-| `CAPABILITIES.json` | `capabilities[]` |
-| `SECURITY.md` | trust boundaries |
-| `runtime.json` | `runtime{}` |
-| `memory/` | `memory{}` (append-only logs) |
-| `workspace/` | `workspace` state |
+| File                | Role in AOR                          |
+| ------------------- | ------------------------------------ |
+| `agentic.txt`       | discovery — readable by other agents |
+| `AGENTS.md`         | human/agent instructions             |
+| `CONSTITUTION.md`   | constitution (SOUL + governance)     |
+| `CAPABILITIES.json` | `capabilities[]`                     |
+| `SECURITY.md`       | trust boundaries                     |
+| `runtime.json`      | `runtime{}`                          |
+| `memory/`           | `memory{}` (append-only logs)        |
+| `workspace/`        | `workspace` state                    |
 
 The ADK `init` generator creates this layout + a starter AOR.
 
@@ -67,12 +67,12 @@ Model choice is **never hardcoded inside agents or ADK**. Each capability declar
 {
   "capabilities": [
     { "id": "planning", "preferred_model": "glm-5.2" },
-    { "id": "coding",   "preferred_model": "laguna-xs-2.1" },
+    { "id": "coding", "preferred_model": "laguna-xs-2.1" },
     { "id": "research", "preferred_model": "inkling" },
-    { "id": "vision",   "preferred_model": "inkling" },
+    { "id": "vision", "preferred_model": "inkling" },
     { "id": "image_generation", "preferred_model": "flux.1-dev" },
-    { "id": "voice",    "preferred_model": "riva" },
-    { "id": "policy",   "preferred_model": "policy-model" }
+    { "id": "voice", "preferred_model": "riva" },
+    { "id": "policy", "preferred_model": "policy-model" }
   ]
 }
 ```

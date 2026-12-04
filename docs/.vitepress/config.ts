@@ -124,6 +124,11 @@ export default defineConfig({
     },
     outline: { level: [2, 3], label: 'On this page' },
   },
+  vite: {
+    css: {
+      postcss: {},
+    },
+  },
 });
 
 function section(text: string, items: [string, string][]) {

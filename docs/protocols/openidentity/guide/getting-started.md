@@ -33,38 +33,42 @@ npm install @axiomid/sdk @pai/crypto @pai/sdk
 ### Quick Example
 
 ```typescript
-import { AxiomSDK } from '@axiomid/sdk'
+import { AxiomSDK } from '@axiomid/sdk';
 
 const sdk = new AxiomSDK({
   network: 'mainnet',
-  apiKey: 'your-api-key'
-})
+  apiKey: 'your-api-key',
+});
 
 // Verify a passport
-const passport = await sdk.verifyPassport('pioneer.username')
-console.log(passport.trustScore) // 98
+const passport = await sdk.verifyPassport('pioneer.username');
+console.log(passport.trustScore); // 98
 
 // Create a payment
 const payment = await sdk.createPayment({
   amount: 10,
   currency: 'PI',
   recipient: 'merchant.did',
-  memo: 'Payment for services'
-})
+  memo: 'Payment for services',
+});
 ```
 
 ## Core Concepts
 
 ### Identity (DID)
+
 Every entity has a `did:agent` DID with Pi Network KYC backing.
 
 ### TrustChain
+
 Append-only hash chain for immutable audit trails.
 
 ### Agent Commerce Protocol (ACP)
+
 Standardized commerce layer for agent-to-agent transactions.
 
 ### Agent Discovery Protocol (ADP)
+
 P2P discovery, capability broadcast, and tool sharing.
 
 ## Next Steps
@@ -75,4 +79,4 @@ P2P discovery, capability broadcast, and tool sharing.
 - [TrustChain](/guide/trustchain)
 - [Passport](/guide/passport)
 - [API Reference](/reference/api-reference)
-EOF
+  EOF
