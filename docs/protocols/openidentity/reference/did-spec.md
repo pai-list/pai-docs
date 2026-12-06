@@ -9,6 +9,7 @@ did:pi:<network>:<identifier>
 ```
 
 Examples:
+
 - `did:pi:mainnet:user123`
 - `did:pi:testnet:user456`
 - `did:pi:mainnet:agent789`

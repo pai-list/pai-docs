@@ -5,6 +5,7 @@ The **PAI Protocol (PPP)** is a universal wire protocol for autonomous agent com
 ## Why PPP?
 
 Current agent communication is fragmented:
+
 - **Proprietary protocols** per platform
 - **No standard** for agent-to-agent communication
 - **No verifiability** — can't prove what was said
@@ -15,13 +16,13 @@ PPP solves this with a **universal wire protocol** designed for the agent econom
 
 ## Core Principles
 
-| Principle | Description |
-|-----------|-------------|
-| **Self-Contained** | Every message is complete — Header + Body + Receipt |
-| **Verifiable** | Receipt = TrustChain proof + Sigstore anchoring |
-| **Routable** | Endpoint URI in header enables mesh routing |
-| **Versioned** | Explicit versioning, backward compatible |
-| **Transport Agnostic** | HTTP, WebSocket, QUIC, libp2p, email, etc. |
+| Principle              | Description                                         |
+| ---------------------- | --------------------------------------------------- |
+| **Self-Contained**     | Every message is complete — Header + Body + Receipt |
+| **Verifiable**         | Receipt = TrustChain proof + Sigstore anchoring     |
+| **Routable**           | Endpoint URI in header enables mesh routing         |
+| **Versioned**          | Explicit versioning, backward compatible            |
+| **Transport Agnostic** | HTTP, WebSocket, QUIC, libp2p, email, etc.          |
 
 ## Message Structure
 
@@ -35,6 +36,7 @@ Receipt
 ```
 
 ### Header
+
 ```json
 {
   "proto": "ppp/1.0",
@@ -49,6 +51,7 @@ Receipt
 ```
 
 ### Body
+
 ```json
 {
   "type": "verify.kyc",
@@ -57,6 +60,7 @@ Receipt
 ```
 
 ### Receipt
+
 ```json
 {
   "hash": "sha256:abc123...",
@@ -70,18 +74,18 @@ Receipt
 ## Quick Example
 
 ```typescript
-import { PPPMessage, createMessage } from '@pai/ppp'
+import { PPPMessage, createMessage } from '@pai/ppp';
 
 const msg = createMessage({
   type: 'request',
   endpoint: 'pai://verify',
   from: 'did:agent:pi:agent1',
   to: 'did:agent:pi:agent2',
-  body: { type: 'verify.kyc', username: 'pioneer.username' }
-})
+  body: { type: 'verify.kyc', username: 'pioneer.username' },
+});
 
 // Serialize to .ppp format
-const ppp = msg.toPPP()
+const ppp = msg.toPPP();
 // .ppp format ready for transmission
 ```
 
@@ -92,4 +96,4 @@ const ppp = msg.toPPP()
 - [Body Schema](/spec/body)
 - [Receipt & TrustChain](/spec/receipt)
 - [Routing](/spec/routing)
-EOF
+  EOF

@@ -4,14 +4,14 @@ API rate limits for OpenIdentity.
 
 ## Limits
 
-| Endpoint | Limit | Window |
-|----------|-------|--------|
-| `/auth/*` | 10 req | 1 minute |
-| `/verify/kyc` | 5 req | 1 hour |
-| `/verify/identity` | 20 req | 1 minute |
-| `/memory/*` | 100 req | 1 minute |
-| `/trustchain/*` | 50 req | 1 minute |
-| Webhooks | 1000 req | 1 minute |
+| Endpoint           | Limit    | Window   |
+| ------------------ | -------- | -------- |
+| `/auth/*`          | 10 req   | 1 minute |
+| `/verify/kyc`      | 5 req    | 1 hour   |
+| `/verify/identity` | 20 req   | 1 minute |
+| `/memory/*`        | 100 req  | 1 minute |
+| `/trustchain/*`    | 50 req   | 1 minute |
+| Webhooks           | 1000 req | 1 minute |
 
 ## Headers
 

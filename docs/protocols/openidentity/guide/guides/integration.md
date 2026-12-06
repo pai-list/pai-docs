@@ -6,12 +6,15 @@ Integrate OpenIdentity into your application.
 
 ```typescript
 // Express.js middleware
-import { verifyToken } from '@axiomid/sdk/middleware'
+import { verifyToken } from '@axiomid/sdk/middleware';
 
-app.use('/api/*', verifyToken({
-  audience: 'your-app-id',
-  issuer: 'https://api.axiomid.app'
-}))
+app.use(
+  '/api/*',
+  verifyToken({
+    audience: 'your-app-id',
+    issuer: 'https://api.axiomid.app',
+  }),
+);
 ```
 
 ## Frontend Integration
@@ -22,7 +25,7 @@ import { useOpenIdentity } from '@axiomid/sdk/react'
 
 function App() {
   const { user, login, logout } = useOpenIdentity()
-  
+
   return user ? (
     <div>Welcome, {user.did}</div>
   ) : (
@@ -34,10 +37,10 @@ function App() {
 ## Webhook Verification
 
 ```typescript
-import { verifyWebhook } from '@axiomid/sdk/webhooks'
+import { verifyWebhook } from '@axiomid/sdk/webhooks';
 
 app.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {
-  const event = verifyWebhook(req.body, req.headers['x-signature'])
+  const event = verifyWebhook(req.body, req.headers['x-signature']);
   // Handle event
-})
+});
 ```

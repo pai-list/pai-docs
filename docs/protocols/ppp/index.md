@@ -8,21 +8,21 @@ Universal Wire Protocol for Autonomous Agents — self-contained, verifiable, ro
 
 ## Specification
 
-| Document | Description |
-|----------|-------------|
-| [Message Format](./spec/message-format) | Complete `.ppp` document structure |
-| [Header](./spec/header) | Routing and metadata fields |
-| [Body](./spec/body) | Application payload schema |
-| [Receipt & TrustChain](./spec/receipt) | Cryptographic proof and audit trail |
-| [Routing](./spec/routing) | Mesh routing via endpoint URIs |
-| [Error Handling](./spec/error-handling) | Standard error codes and responses |
+| Document                                | Description                         |
+| --------------------------------------- | ----------------------------------- |
+| [Message Format](./spec/message-format) | Complete `.ppp` document structure  |
+| [Header](./spec/header)                 | Routing and metadata fields         |
+| [Body](./spec/body)                     | Application payload schema          |
+| [Receipt & TrustChain](./spec/receipt)  | Cryptographic proof and audit trail |
+| [Routing](./spec/routing)               | Mesh routing via endpoint URIs      |
+| [Error Handling](./spec/error-handling) | Standard error codes and responses  |
 
 ## Whitepaper
 
-| Document | Description |
-|----------|-------------|
-| [Executive Summary](./whitepaper/executive-summary) | High-level overview |
-| [Architecture](./whitepaper/architecture) | Technical architecture |
+| Document                                            | Description            |
+| --------------------------------------------------- | ---------------------- |
+| [Executive Summary](./whitepaper/executive-summary) | High-level overview    |
+| [Architecture](./whitepaper/architecture)           | Technical architecture |
 
 ## Quick Example
 

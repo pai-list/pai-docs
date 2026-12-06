@@ -8,39 +8,39 @@ Decentralized Identity for the Agent Economy — sovereign identity for humans a
 
 ## Guide
 
-| Document | Description |
-|----------|-------------|
-| [Getting Started](./guide/getting-started) | Introduction and setup |
-| [Architecture](./guide/architecture) | System architecture |
-| [Identity Primer](./guide/identity-primer) | DID and VC fundamentals |
-| [DID Method](./guide/did-method) | `did:pi:` method specification |
-| [TrustChain](./guide/trustchain) | Append-only audit trail |
-| [Passport](./guide/passport) | Verifiable credentials |
+| Document                                   | Description                    |
+| ------------------------------------------ | ------------------------------ |
+| [Getting Started](./guide/getting-started) | Introduction and setup         |
+| [Architecture](./guide/architecture)       | System architecture            |
+| [Identity Primer](./guide/identity-primer) | DID and VC fundamentals        |
+| [DID Method](./guide/did-method)           | `did:pi:` method specification |
+| [TrustChain](./guide/trustchain)           | Append-only audit trail        |
+| [Passport](./guide/passport)               | Verifiable credentials         |
 
 ## Guides
 
-| Document | Description |
-|----------|-------------|
-| [Quickstart](./guide/guides/quickstart) | 5-minute setup |
-| [Integration](./guide/guides/integration) | Backend & frontend integration |
-| [SDK Setup](./guide/guides/sdk-setup) | Configuration options |
-| [Pi KYC](./guide/guides/pi-kyc) | Pi Network KYC flow |
-| [Passport Verify](./guide/guides/passport-verify) | Credential verification |
-| [Trust Score](./guide/guides/trust-score) | Reputation scoring |
+| Document                                          | Description                    |
+| ------------------------------------------------- | ------------------------------ |
+| [Quickstart](./guide/guides/quickstart)           | 5-minute setup                 |
+| [Integration](./guide/guides/integration)         | Backend & frontend integration |
+| [SDK Setup](./guide/guides/sdk-setup)             | Configuration options          |
+| [Pi KYC](./guide/guides/pi-kyc)                   | Pi Network KYC flow            |
+| [Passport Verify](./guide/guides/passport-verify) | Credential verification        |
+| [Trust Score](./guide/guides/trust-score)         | Reputation scoring             |
 
 ## API Reference
 
-| Document | Description |
-|----------|-------------|
-| [Auth](./reference/auth) | Authentication endpoints |
-| [Memory](./reference/memory) | Memory operations |
-| [Verify](./reference/verify) | KYC & identity verification |
-| [Webhooks](./reference/webhooks) | Event subscriptions |
-| [DID Spec](./reference/did-spec) | `did:pi:` resolution |
-| [Passport Schema](./reference/passport-schema) | Credential JSON Schema |
-| [TrustChain](./reference/trustchain) | Audit trail API |
-| [Errors](./reference/errors) | Error codes |
-| [Rate Limits](./reference/rate-limits) | API limits |
+| Document                                       | Description                 |
+| ---------------------------------------------- | --------------------------- |
+| [Auth](./reference/auth)                       | Authentication endpoints    |
+| [Memory](./reference/memory)                   | Memory operations           |
+| [Verify](./reference/verify)                   | KYC & identity verification |
+| [Webhooks](./reference/webhooks)               | Event subscriptions         |
+| [DID Spec](./reference/did-spec)               | `did:pi:` resolution        |
+| [Passport Schema](./reference/passport-schema) | Credential JSON Schema      |
+| [TrustChain](./reference/trustchain)           | Audit trail API             |
+| [Errors](./reference/errors)                   | Error codes                 |
+| [Rate Limits](./reference/rate-limits)         | API limits                  |
 
 ## Core Features
 

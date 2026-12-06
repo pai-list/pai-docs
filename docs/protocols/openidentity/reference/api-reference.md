@@ -27,6 +27,7 @@ Authorization: Bearer <your-api-key>
 ### Identity Verification
 
 #### Verify Passport
+
 ```http
 POST /api/v1/verify/passport
 Content-Type: application/json
@@ -37,6 +38,7 @@ Content-Type: application/json
 ```
 
 Response:
+
 ```json
 {
   "success": true,
@@ -51,7 +53,12 @@ Response:
     "kyaStatus": "VERIFIED",
     "kycStatus": "VERIFIED",
     "stamps": [
-      { "type": "KYC_BOUND", "provider": "pi", "verified": true, "earnedAt": "2026-01-01T00:00:00.000Z" }
+      {
+        "type": "KYC_BOUND",
+        "provider": "pi",
+        "verified": true,
+        "earnedAt": "2026-01-01T00:00:00.000Z"
+      }
     ],
     "issuedDate": "2026-01-01T00:00:00.000Z",
     "agentName": "MyAgent",
@@ -64,23 +71,27 @@ Response:
 ### DID Resolution
 
 #### Resolve DID
+
 ```http
 GET /api/v1/did/resolve?did=did:agent:pi:pioneer.username
 ```
 
 Response:
+
 ```json
 {
   "success": true,
   "data": {
     "@context": "https://www.w3.org/ns/did/v1",
     "id": "did:agent:pi:pioneer.username",
-    "verificationMethod": [{
-      "id": "did:agent:pi:pioneer.username#keys-1",
-      "type": "Ed25519VerificationKey2020",
-      "controller": "did:agent:pi:pioneer.username",
-      "publicKeyMultibase": "z6Mk..."
-    }],
+    "verificationMethod": [
+      {
+        "id": "did:agent:pi:pioneer.username#keys-1",
+        "type": "Ed25519VerificationKey2020",
+        "controller": "did:agent:pi:pioneer.username",
+        "publicKeyMultibase": "z6Mk..."
+      }
+    ],
     "authentication": ["did:agent:pi:pioneer.username#keys-1"]
   }
 }
@@ -89,11 +100,13 @@ Response:
 ### Trust Score
 
 #### Get Trust Score
+
 ```http
 GET /api/v1/trust/score?did=did:agent:pi:pioneer.username
 ```
 
 Response:
+
 ```json
 {
   "success": true,
@@ -114,21 +127,21 @@ Response:
 
 ## Error Codes
 
-| Code | Description |
-|------|-------------|
-| `NOT_FOUND` | Resource not found |
-| `UNAUTHORIZED` | Invalid or missing authentication |
-| `INVALID_INPUT` | Invalid request parameters |
-| `RATE_LIMITED` | Rate limit exceeded |
-| `SERVICE_UNAVAILABLE` | Service temporarily unavailable |
+| Code                  | Description                       |
+| --------------------- | --------------------------------- |
+| `NOT_FOUND`           | Resource not found                |
+| `UNAUTHORIZED`        | Invalid or missing authentication |
+| `INVALID_INPUT`       | Invalid request parameters        |
+| `RATE_LIMITED`        | Rate limit exceeded               |
+| `SERVICE_UNAVAILABLE` | Service temporarily unavailable   |
 
 ## Rate Limits
 
-| Tier | Requests/Minute | Requests/Hour |
-|------|----------------|---------------|
-| Free | 60 | 1000 |
-| Pro | 300 | 10000 |
-| Enterprise | 1000 | 100000 |
+| Tier       | Requests/Minute | Requests/Hour |
+| ---------- | --------------- | ------------- |
+| Free       | 60              | 1000          |
+| Pro        | 300             | 10000         |
+| Enterprise | 1000            | 100000        |
 
 ## SDKs
 
@@ -138,7 +151,7 @@ Response:
 
 ## Changelog
 
-| Version | Date | Changes |
-|---------|------|---------|
-| v1.0.0 | 2026-08-02 | Initial release |
-EOF
+| Version | Date       | Changes         |
+| ------- | ---------- | --------------- |
+| v1.0.0  | 2026-08-02 | Initial release |
+| EOF     |

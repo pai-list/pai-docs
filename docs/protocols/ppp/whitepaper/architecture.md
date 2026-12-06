@@ -26,11 +26,13 @@ The PAI Protocol (PPP) implements a layered architecture optimized for autonomou
 ## Design Principles
 
 ### 1. Protocol Minimalism
+
 - **Minimal header**: Only essential routing fields
 - **Extensible body**: JSON Schema for extensibility
 - **Optional receipt**: Only when verification needed
 
 ### 2. Transport Agnosticism
+
 ```
 Application
     │
@@ -47,7 +49,9 @@ PPP Message (canonical)
 ```
 
 ### 3. Verifiability First
+
 Every message **can** carry a receipt:
+
 - **Local**: TrustChain hash chain
 - **Public**: Sigstore/Rekor transparency log
 - **On-chain**: Pi Network anchoring (periodic)
@@ -87,4 +91,5 @@ Every message **can** carry a receipt:
 ---
 
 ## Next: [Message Format](/spec/message-format)
+
 EOF

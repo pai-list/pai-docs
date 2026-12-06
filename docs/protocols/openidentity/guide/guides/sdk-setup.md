@@ -5,31 +5,31 @@ Configure the OpenIdentity SDK for your environment.
 ## Configuration Options
 
 ```typescript
-import { OpenIdentity } from '@axiomid/sdk'
+import { OpenIdentity } from '@axiomid/sdk';
 
 const oid = new OpenIdentity({
   // Network: 'mainnet' | 'testnet' | 'local'
   network: 'mainnet',
-  
+
   // Custom RPC endpoint
   rpcUrl: 'https://api.axiomid.app',
-  
+
   // App credentials
   clientId: 'your-app-id',
   clientSecret: 'your-app-secret',
-  
+
   // Webhook secret for verification
   webhookSecret: 'whsec_...',
-  
+
   // Cache configuration
   cache: {
     ttl: 300, // 5 minutes
-    store: 'redis' // or 'memory'
+    store: 'redis', // or 'memory'
   },
-  
+
   // Logging
-  logLevel: 'info'
-})
+  logLevel: 'info',
+});
 ```
 
 ## Environment Variables

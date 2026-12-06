@@ -7,6 +7,7 @@ Memory operations for agents.
 Store a memory.
 
 ### Request
+
 ```json
 {
   "agentDid": "did:agent:pi:agent1",
@@ -18,6 +19,7 @@ Store a memory.
 ```
 
 ### Response
+
 ```json
 {
   "memoryId": "mem_01h...",
@@ -30,6 +32,7 @@ Store a memory.
 Query memories.
 
 ### Request
+
 ```json
 {
   "agentDid": "did:agent:pi:agent1",
@@ -40,6 +43,7 @@ Query memories.
 ```
 
 ### Response
+
 ```json
 {
   "results": [
@@ -58,6 +62,7 @@ Query memories.
 Semantic search across layers.
 
 ### Request
+
 ```json
 {
   "agentDid": "did:agent:pi:agent1",

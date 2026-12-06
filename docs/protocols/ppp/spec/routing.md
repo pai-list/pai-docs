@@ -8,28 +8,28 @@ PPP messages are routable across networks via the `endpoint` URI in the header.
 pai://<domain>/<action>
 ```
 
-| Component | Description |
-|-----------|-------------|
-| `pai://` | PPP scheme |
-| `domain` | Service domain (verify, memory, skills, payments, agent, mcp) |
-| `action` | Specific action within domain |
+| Component | Description                                                   |
+| --------- | ------------------------------------------------------------- |
+| `pai://`  | PPP scheme                                                    |
+| `domain`  | Service domain (verify, memory, skills, payments, agent, mcp) |
+| `action`  | Specific action within domain                                 |
 
 ## Standard Endpoints
 
-| Endpoint | Domain | Description |
-|----------|--------|-------------|
-| `pai://verify/kyc` | verify | KYC verification |
-| `pai://verify/identity` | verify | Identity proof |
-| `pai://memory/recall` | memory | Memory query |
-| `pai://memory/store` | memory | Memory write |
-| `pai://skills/install` | skills | Install skill |
-| `pai://skills/update` | skills | Update skill |
+| Endpoint                 | Domain   | Description         |
+| ------------------------ | -------- | ------------------- |
+| `pai://verify/kyc`       | verify   | KYC verification    |
+| `pai://verify/identity`  | verify   | Identity proof      |
+| `pai://memory/recall`    | memory   | Memory query        |
+| `pai://memory/store`     | memory   | Memory write        |
+| `pai://skills/install`   | skills   | Install skill       |
+| `pai://skills/update`    | skills   | Update skill        |
 | `pai://payments/request` | payments | ACP payment request |
-| `pai://payments/settle` | payments | Settlement |
-| `pai://agent/discover` | agent | ADP discovery |
-| `pai://agent/register` | agent | Agent registration |
-| `pai://mcp/call` | mcp | MCP tool call |
-| `pai://mcp/stream` | mcp | MCP streaming |
+| `pai://payments/settle`  | payments | Settlement          |
+| `pai://agent/discover`   | agent    | ADP discovery       |
+| `pai://agent/register`   | agent    | Agent registration  |
+| `pai://mcp/call`         | mcp      | MCP tool call       |
+| `pai://mcp/stream`       | mcp      | MCP streaming       |
 
 ## Routing Process
 
@@ -48,10 +48,10 @@ Sender → Local Router → Mesh Network → Recipient Router → Recipient
 Agent Discovery Protocol (ADP) enables mesh routing:
 
 ```typescript
-import { ADPClient } from '@pai/adp'
+import { ADPClient } from '@pai/adp';
 
-const adp = new ADPClient()
-const routes = await adp.resolve('did:agent:pi:target-agent')
+const adp = new ADPClient();
+const routes = await adp.resolve('did:agent:pi:target-agent');
 
 // Returns: { endpoints: ['https://api.axiomid.app', 'wss://mesh.pai.network'] }
 ```

@@ -17,24 +17,24 @@ npm install @axiomid/sdk @axiomid/crypto
 ## Initialize SDK
 
 ```typescript
-import { OpenIdentity } from '@axiomid/sdk'
+import { OpenIdentity } from '@axiomid/sdk';
 
 const oid = new OpenIdentity({
   network: 'mainnet', // or 'testnet'
-  rpcUrl: 'https://api.axiomid.app'
-})
+  rpcUrl: 'https://api.axiomid.app',
+});
 ```
 
 ## Verify Identity
 
 ```typescript
 const result = await oid.verify.kyc({
-  username: 'pioneer.username'
-})
+  username: 'pioneer.username',
+});
 
 if (result.verified) {
-  console.log('DID:', result.did)
-  console.log('Trust Score:', result.trustScore)
+  console.log('DID:', result.did);
+  console.log('Trust Score:', result.trustScore);
 }
 ```
 

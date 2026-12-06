@@ -7,6 +7,7 @@ Verification endpoints for KYC, identity, and proofs.
 Verify user KYC status.
 
 ### Request
+
 ```json
 {
   "username": "pioneer.username",
@@ -15,6 +16,7 @@ Verify user KYC status.
 ```
 
 ### Response
+
 ```json
 {
   "verified": true,
@@ -30,6 +32,7 @@ Verify user KYC status.
 Verify identity proof.
 
 ### Request
+
 ```json
 {
   "did": "did:pi:user123",
@@ -43,6 +46,7 @@ Verify identity proof.
 Verify arbitrary proof.
 
 ### Request
+
 ```json
 {
   "proof": { ... },

@@ -4,13 +4,13 @@ Webhook events and verification.
 
 ## Events
 
-| Event | Description |
-|-------|-------------|
-| `identity.verified` | User completed KYC |
-| `identity.revoked` | Identity revoked |
-| `trustscore.updated` | Trust score changed |
-| `agent.registered` | New agent registered |
-| `payment.received` | Payment received |
+| Event                | Description          |
+| -------------------- | -------------------- |
+| `identity.verified`  | User completed KYC   |
+| `identity.revoked`   | Identity revoked     |
+| `trustscore.updated` | Trust score changed  |
+| `agent.registered`   | New agent registered |
+| `payment.received`   | Payment received     |
 
 ## Payload Format
 
@@ -27,7 +27,7 @@ Webhook events and verification.
 ## Verification
 
 ```typescript
-import { verifyWebhook } from '@axiomid/sdk/webhooks'
+import { verifyWebhook } from '@axiomid/sdk/webhooks';
 
-const event = verifyWebhook(payload, signature, webhookSecret)
+const event = verifyWebhook(payload, signature, webhookSecret);
 ```

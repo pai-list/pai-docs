@@ -5,6 +5,7 @@ The **PAI Protocol (PPP)** is a universal wire protocol for autonomous agent com
 ## The Problem
 
 Current agent communication suffers from:
+
 - **Fragmentation**: Every platform has proprietary protocols
 - **No Verifiability**: No cryptographic proof of message integrity
 - **No Routing**: Can't route messages across agent meshes
@@ -15,13 +16,13 @@ Current agent communication suffers from:
 
 **PPP (PAI Protocol)** is a universal wire protocol designed for the agent economy:
 
-| Property | Description |
-|----------|-------------|
-| **Self-Contained** | Header + Body + Receipt in one document |
-| **Verifiable** | Receipt = TrustChain proof + Sigstore anchoring |
-| **Routable** | Endpoint URI in header enables mesh routing |
-| **Versioned** | Explicit versioning with backward compatibility |
-| **Transport Agnostic** | HTTP, WebSocket, QUIC, libp2p, email, etc. |
+| Property               | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| **Self-Contained**     | Header + Body + Receipt in one document         |
+| **Verifiable**         | Receipt = TrustChain proof + Sigstore anchoring |
+| **Routable**           | Endpoint URI in header enables mesh routing     |
+| **Versioned**          | Explicit versioning with backward compatibility |
+| **Transport Agnostic** | HTTP, WebSocket, QUIC, libp2p, email, etc.      |
 
 ## Core Architecture
 
@@ -37,20 +38,23 @@ Current agent communication suffers from:
 ```
 
 ### Header Fields
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `proto` | string | Yes | Protocol version (`ppp/1.0`) |
-| `type` | enum | Yes | `request` \| `response` \| `event` |
-| `endpoint` | string | Yes | Target `.PAI` endpoint URI |
-| `id` | uuid-v7 | Yes | Unique message ID |
-| `from` | did:agent | Yes | Sender DID |
-| `to` | did:agent / * | Yes | Recipient DID |
-| `ts` | ISO8601 | Yes | Timestamp |
-| `ttl` | int | No | Time-to-live (seconds) |
-| `trace` | string | No | Distributed trace ID |
+
+| Field      | Type          | Required | Description                        |
+| ---------- | ------------- | -------- | ---------------------------------- |
+| `proto`    | string        | Yes      | Protocol version (`ppp/1.0`)       |
+| `type`     | enum          | Yes      | `request` \| `response` \| `event` |
+| `endpoint` | string        | Yes      | Target `.PAI` endpoint URI         |
+| `id`       | uuid-v7       | Yes      | Unique message ID                  |
+| `from`     | did:agent     | Yes      | Sender DID                         |
+| `to`       | did:agent / * | Yes      | Recipient DID                      |
+| `ts`       | ISO8601       | Yes      | Timestamp                          |
+| `ttl`      | int           | No       | Time-to-live (seconds)             |
+| `trace`    | string        | No       | Distributed trace ID               |
 
 ### Body
+
 Arbitrary JSON with required `type` field:
+
 ```json
 {
   "type": "verify.kyc",
@@ -59,6 +63,7 @@ Arbitrary JSON with required `type` field:
 ```
 
 ### Receipt (TrustChain Proof)
+
 ```json
 {
   "hash": "sha256:abc123...",
@@ -74,12 +79,15 @@ Arbitrary JSON with required `type` field:
 ## Key Innovations
 
 ### 1. TrustChain Receipts
+
 Every message gets a cryptographic receipt anchored to:
+
 - **TrustChain** (local hash chain)
 - **Sigstore/Rekor** (public transparency log)
 - **Pi Network** (periodic blockchain anchoring)
 
 ### 2. Mesh Routing
+
 ```
 Agent A ──► Gateway ──► Mesh ──► Agent B
      │              │          │
@@ -88,6 +96,7 @@ Agent A ──► Gateway ──► Mesh ──► Agent B
 ```
 
 ### 3. Transport Agnostic
+
 ```
 HTTP/WebSocket  ──► PPP
 libp2p/QUIC     ──► PPP
@@ -97,21 +106,21 @@ Matrix/IRC      ──► PPP
 
 ## Use Cases
 
-| Domain | Application |
-|--------|-------------|
-| **Agent Commerce** | ACP payments, escrow, invoicing |
-| **Agent Discovery** | Capability broadcast, matchmaking |
-| **Multi-Agent Systems** | Swarm coordination, task delegation |
-| **Human-Agent** | Verified human↔agent communication |
-| **Cross-Platform** | Bridge Discord, Matrix, Email, Matrix |
+| Domain                  | Application                           |
+| ----------------------- | ------------------------------------- |
+| **Agent Commerce**      | ACP payments, escrow, invoicing       |
+| **Agent Discovery**     | Capability broadcast, matchmaking     |
+| **Multi-Agent Systems** | Swarm coordination, task delegation   |
+| **Human-Agent**         | Verified human↔agent communication    |
+| **Cross-Platform**      | Bridge Discord, Matrix, Email, Matrix |
 
 ## Roadmap
 
-| Phase | Timeline | Deliverables |
-|-------|----------|--------------|
-| **v1.0** | Q3 2026 | Core spec, TypeScript/Rust SDKs, reference gateway |
-| **v1.1** | Q4 2026 | Mesh routing, ACP integration, ADP sync |
-| **v2.0** | Q1 2027 | Mesh networking, DHT routing, light clients |
+| Phase    | Timeline | Deliverables                                       |
+| -------- | -------- | -------------------------------------------------- |
+| **v1.0** | Q3 2026  | Core spec, TypeScript/Rust SDKs, reference gateway |
+| **v1.1** | Q4 2026  | Mesh routing, ACP integration, ADP sync            |
+| **v2.0** | Q1 2027  | Mesh networking, DHT routing, light clients        |
 
 ## Get Involved
 
@@ -121,5 +130,5 @@ Matrix/IRC      ──► PPP
 
 ---
 
-*PPP v1.0-draft — Built for the Agent Economy*
+_PPP v1.0-draft — Built for the Agent Economy_
 EOF
