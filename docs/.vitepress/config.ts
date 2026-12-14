@@ -1,11 +1,11 @@
 import { defineConfig } from 'vitepress';
 
-const isGitHubPages = process.env.GITHUB_ACTIONS === 'true';
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
 
 export default defineConfig({
   title: 'PAI',
   description: 'Build, deploy, and monetize trustworthy AI agents on Pi Network.',
-  base: isGitHubPages ? '/pai-docs/' : '/',
+  base: process.env.VITEPRESS_BASE || (isGitHubPages ? '/pai-docs/' : '/'),
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: true,
