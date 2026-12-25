@@ -9,6 +9,110 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: true,
+  locales: {
+    root: {
+      label: 'English',
+      lang: 'en',
+      dir: 'ltr',
+    },
+    ar: {
+      label: 'العربية',
+      lang: 'ar',
+      dir: 'rtl',
+      link: '/ar/',
+      title: 'وثائق PAI',
+      description:
+        'بناء ونشر وتحقيق الدخل من وكلاء الذكاء الاصطناعي الموثوقين على شبكة Pi.',
+      themeConfig: {
+        siteTitle: 'وثائق PAI',
+        nav: [
+          { text: 'الأدلة', link: '/guides/verify-agent' },
+          { text: 'المرجع', link: '/reference/pai-core' },
+          { text: 'البروتوكولات', link: '/protocols/ppp', activeMatch: '/protocols/' },
+          { text: 'المنظومة', link: '/ecosystem/pai-list' },
+          { text: 'GitHub ↗', link: 'https://github.com/pai-list' },
+        ],
+        outline: { level: [2, 3], label: 'في هذه الصفحة' },
+        footer: {
+          message: 'صادر بموجب رخصة Pi مفتوحة المصدر.',
+          copyright: 'حقوق النشر © 2026 PAI List',
+        },
+        search: {
+          provider: 'local',
+          options: {
+            detailedView: true,
+            translations: {
+              button: { buttonText: 'بحث', buttonAriaLabel: 'ابحث في الوثائق' },
+            },
+          },
+        },
+      },
+    },
+    zh: {
+      label: '中文',
+      lang: 'zh',
+      dir: 'ltr',
+      link: '/zh/',
+      title: 'PAI 文档',
+      description: '在 Pi Network 上构建、部署并变现可信 AI 智能体。',
+      themeConfig: {
+        siteTitle: 'PAI 文档',
+        nav: [
+          { text: '指南', link: '/guides/verify-agent' },
+          { text: '参考', link: '/reference/pai-core' },
+          { text: '协议', link: '/protocols/ppp', activeMatch: '/protocols/' },
+          { text: '生态', link: '/ecosystem/pai-list' },
+          { text: 'GitHub ↗', link: 'https://github.com/pai-list' },
+        ],
+        outline: { level: [2, 3], label: '本页目录' },
+        footer: {
+          message: '基于 Pi 开源许可证发布。',
+          copyright: '版权所有 © 2026 PAI List',
+        },
+        search: {
+          provider: 'local',
+          options: {
+            detailedView: true,
+            translations: {
+              button: { buttonText: '搜索', buttonAriaLabel: '搜索文档' },
+            },
+          },
+        },
+      },
+    },
+    hi: {
+      label: 'हिन्दी',
+      lang: 'hi',
+      dir: 'ltr',
+      link: '/hi/',
+      title: 'PAI दस्तावेज़',
+      description: 'Pi Network पर विश्वसनीय AI एजेंट बनाएं, तैनात करें और मुद्रीकृत करें।',
+      themeConfig: {
+        siteTitle: 'PAI दस्तावेज़',
+        nav: [
+          { text: 'गाइड', link: '/guides/verify-agent' },
+          { text: 'संदर्भ', link: '/reference/pai-core' },
+          { text: 'प्रोटोकॉल', link: '/protocols/ppp', activeMatch: '/protocols/' },
+          { text: 'इकोसिस्टम', link: '/ecosystem/pai-list' },
+          { text: 'GitHub ↗', link: 'https://github.com/pai-list' },
+        ],
+        outline: { level: [2, 3], label: 'इस पृष्ठ पर' },
+        footer: {
+          message: 'Pi ओपन सोर्स लाइसेंस के तहत जारी।',
+          copyright: 'कॉपीराइट © 2026 PAI List',
+        },
+        search: {
+          provider: 'local',
+          options: {
+            detailedView: true,
+            translations: {
+              button: { buttonText: 'खोजें', buttonAriaLabel: 'दस्तावेज़ खोजें' },
+            },
+          },
+        },
+      },
+    },
+  },
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
     ['meta', { name: 'theme-color', content: '#0a0d14' }],
@@ -125,6 +229,9 @@ export default defineConfig({
     outline: { level: [2, 3], label: 'On this page' },
   },
   vite: {
+    build: {
+      target: 'es2022',
+    },
     css: {
       postcss: {},
     },
