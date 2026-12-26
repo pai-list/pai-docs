@@ -170,7 +170,7 @@ if (passport.tier === 'Sovereign') {
 
 ## Next Steps
 
-- [TrustChain](/guide/trustchain)
-- [DID Method](/guide/did-method)
-- [API Reference](/reference/api-reference)
+- [TrustChain](/protocols/openidentity/guide/trustchain)
+- [DID Method](/protocols/openidentity/guide/did-method)
+- [API Reference](/protocols/openidentity/reference/api-reference)
   EOF

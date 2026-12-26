@@ -90,6 +90,6 @@ Every message **can** carry a receipt:
 
 ---
 
-## Next: [Message Format](/spec/message-format)
+## Next: [Message Format](/protocols/ppp/spec/message-format)
 
 EOF

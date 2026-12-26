@@ -40,6 +40,6 @@ if (result.verified) {
 
 ## Next Steps
 
-- [Integration Guide](/guide/guides/integration)
-- [SDK Setup](/guide/guides/sdk-setup)
-- [Pi KYC](/guide/guides/pi-kyc)
+- [Integration Guide](/protocols/openidentity/guide/guides/integration)
+- [SDK Setup](/protocols/openidentity/guide/guides/sdk-setup)
+- [Pi KYC](/protocols/openidentity/guide/guides/pi-kyc)

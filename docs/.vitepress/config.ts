@@ -8,7 +8,8 @@ export default defineConfig({
   base: process.env.VITEPRESS_BASE || (isGitHubPages ? '/pai-docs/' : '/'),
   cleanUrls: true,
   lastUpdated: true,
-  ignoreDeadLinks: true,
+  ignoreDeadLinks: false,
+  appearance: 'force-dark',
   locales: {
     root: {
       label: 'English',
@@ -37,15 +38,6 @@ export default defineConfig({
           message: 'صادر بموجب رخصة Pi مفتوحة المصدر.',
           copyright: 'حقوق النشر © 2026 PAI List',
         },
-        search: {
-          provider: 'local',
-          options: {
-            detailedView: true,
-            translations: {
-              button: { buttonText: 'بحث', buttonAriaLabel: 'ابحث في الوثائق' },
-            },
-          },
-        },
       },
     },
     zh: {
@@ -68,15 +60,6 @@ export default defineConfig({
         footer: {
           message: '基于 Pi 开源许可证发布。',
           copyright: '版权所有 © 2026 PAI List',
-        },
-        search: {
-          provider: 'local',
-          options: {
-            detailedView: true,
-            translations: {
-              button: { buttonText: '搜索', buttonAriaLabel: '搜索文档' },
-            },
-          },
         },
       },
     },
@@ -101,15 +84,6 @@ export default defineConfig({
           message: 'Pi ओपन सोर्स लाइसेंस के तहत जारी।',
           copyright: 'कॉपीराइट © 2026 PAI List',
         },
-        search: {
-          provider: 'local',
-          options: {
-            detailedView: true,
-            translations: {
-              button: { buttonText: 'खोजें', buttonAriaLabel: 'दस्तावेज़ खोजें' },
-            },
-          },
-        },
       },
     },
   },
@@ -128,6 +102,50 @@ export default defineConfig({
         detailedView: true,
         translations: {
           button: { buttonText: 'Search', buttonAriaLabel: 'Search documentation' },
+        },
+        locales: {
+          ar: {
+            translations: {
+              button: { buttonText: 'بحث', buttonAriaLabel: 'ابحث في الوثائق' },
+              modal: {
+                noResultsText: 'لا توجد نتائج مطابقة',
+                resetButtonTitle: 'إعادة تعيين البحث',
+                footer: {
+                  selectText: 'اختيار',
+                  navigateText: 'تنقّل',
+                  closeText: 'إغلاق',
+                },
+              },
+            },
+          },
+          zh: {
+            translations: {
+              button: { buttonText: '搜索', buttonAriaLabel: '搜索文档' },
+              modal: {
+                noResultsText: '未找到相关结果',
+                resetButtonTitle: '清除搜索条件',
+                footer: {
+                  selectText: '选择',
+                  navigateText: '切换',
+                  closeText: '关闭',
+                },
+              },
+            },
+          },
+          hi: {
+            translations: {
+              button: { buttonText: 'खोजें', buttonAriaLabel: 'दस्तावेज़ खोजें' },
+              modal: {
+                noResultsText: 'कोई परिणाम नहीं मिला',
+                resetButtonTitle: 'खोज रीसेट करें',
+                footer: {
+                  selectText: 'चुनें',
+                  navigateText: 'नेविगेट करें',
+                  closeText: 'बंद करें',
+                },
+              },
+            },
+          },
         },
       },
     },

@@ -74,4 +74,4 @@ Use `to: "*"` in header for broadcast messages:
 
 ---
 
-## Next: [Error Handling](/spec/error-handling)
+## Next: [Error Handling](/protocols/ppp/spec/error-handling)

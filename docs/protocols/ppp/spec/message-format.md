@@ -172,6 +172,6 @@ Receipt
 
 ---
 
-## Next: [Header Specification](/spec/header)
+## Next: [Header Specification](/protocols/ppp/spec/header)
 
 EOF
