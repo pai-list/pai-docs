@@ -112,7 +112,7 @@ Presentation Request
 
 ## Next Steps
 
-- [DID Method](/guide/did-method) — Deep dive into `did:agent`
-- [TrustChain](/guide/trustchain) — Audit trail mechanics
-- [Passport](/guide/passport) — User-facing identity document
+- [DID Method](/protocols/openidentity/guide/did-method) — Deep dive into `did:agent`
+- [TrustChain](/protocols/openidentity/guide/trustchain) — Audit trail mechanics
+- [Passport](/protocols/openidentity/guide/passport) — User-facing identity document
   EOF

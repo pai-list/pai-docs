@@ -97,4 +97,4 @@ Endpoints register JSON schemas via the PPP Registry:
 
 ---
 
-## Next: [Receipt & TrustChain](/spec/receipt)
+## Next: [Receipt & TrustChain](/protocols/ppp/spec/receipt)

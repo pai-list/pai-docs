@@ -91,9 +91,9 @@ const ppp = msg.toPPP();
 
 ## Next Steps
 
-- [Message Format](/spec/message-format)
-- [Header Specification](/spec/header)
-- [Body Schema](/spec/body)
-- [Receipt & TrustChain](/spec/receipt)
-- [Routing](/spec/routing)
+- [Message Format](/protocols/ppp/spec/message-format)
+- [Header Specification](/protocols/ppp/spec/header)
+- [Body Schema](/protocols/ppp/spec/body)
+- [Receipt & TrustChain](/protocols/ppp/spec/receipt)
+- [Routing](/protocols/ppp/spec/routing)
   EOF

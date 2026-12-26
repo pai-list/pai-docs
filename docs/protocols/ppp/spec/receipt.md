@@ -70,4 +70,4 @@ TrustChain seq 12345 → Sigstore Rekor entry → Pi Network block
 
 ---
 
-## Next: [Routing](/spec/routing)
+## Next: [Routing](/protocols/ppp/spec/routing)

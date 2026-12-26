@@ -92,6 +92,6 @@ ttl: 30
 
 ---
 
-## Next: [Body Specification](/spec/body)
+## Next: [Body Specification](/protocols/ppp/spec/body)
 
 EOF

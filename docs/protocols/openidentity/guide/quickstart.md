@@ -80,10 +80,10 @@ console.log(trust.tier); // 'Sovereign'
 
 ## Next Steps
 
-- [Architecture](/guide/architecture)
-- [Identity Primer](/guide/identity-primer)
-- [DID Method](/guide/did-method)
-- [TrustChain](/guide/trustchain)
-- [Passport](/guide/passport)
-- [API Reference](/reference/api-reference)
+- [Architecture](/protocols/openidentity/guide/architecture)
+- [Identity Primer](/protocols/openidentity/guide/identity-primer)
+- [DID Method](/protocols/openidentity/guide/did-method)
+- [TrustChain](/protocols/openidentity/guide/trustchain)
+- [Passport](/protocols/openidentity/guide/passport)
+- [API Reference](/protocols/openidentity/reference/api-reference)
   EOF
